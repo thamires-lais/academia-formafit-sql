@@ -1,0 +1,26 @@
+USE academia_formafit;
+
+UPDATE ALUNO
+SET telefone = '31977770001'
+WHERE nome = 'Joao Otavio'
+LIMIT 1;
+
+UPDATE MATRICULA
+SET status = 'TRANCADA'
+WHERE id_matricula = 1;
+
+UPDATE PLANO
+SET valor_mensal = 119.90
+WHERE nome_plano = 'Mensal'
+LIMIT 1;
+
+DELETE FROM PRESENCA
+WHERE data_presenca < '2025-01-03'
+LIMIT 1;
+
+DELETE FROM TREINO_EXERCICIO
+WHERE id_treino = 3;
+
+DELETE FROM MATRICULA
+WHERE id_aluno NOT IN (SELECT DISTINCT id_aluno FROM PRESENCA)
+LIMIT 1;
